@@ -11,7 +11,7 @@ application Flutter (Android d'abord, compatible iOS) et console d'administratio
 |---|---|
 | API, base de données, comptabilité, console d'administration | Écrites, exécutées et testées |
 | Application Flutter | Compilée et testée par GitHub Actions ; **jamais essayée sur un téléphone ou un émulateur** |
-| APK | APK de débogage produit par le workflow (configuré pour l'émulateur) |
+| APK | APK de débogage produit par le workflow (configuré pour un PC du réseau local, adresse modifiable) |
 | Paiements | **Simulés** (simulateur local au format Wave). Aucun argent réel |
 | SMS et notifications push | **Non branchés** (code renvoyé en développement ; notifications dans l'application) |
 | Production | Volontairement impossible : `APP_ENV=production` refuse de démarrer |

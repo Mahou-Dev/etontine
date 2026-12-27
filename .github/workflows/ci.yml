@@ -3,6 +3,11 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: "Adresse de l'API intégrée à l'APK de débogage"
+        default: "http://10.215.73.68:8080"
 
 permissions:
   contents: read
@@ -53,7 +58,10 @@ jobs:
       - run: bash tool/prepare_platforms.sh
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
-      - run: flutter build apk --debug --dart-define=API_BASE_URL=http://10.0.2.2:8080
+      # Adresse du PC de développement sur le réseau local (modifiable au lancement manuel).
+      - run: flutter build apk --debug --dart-define=API_BASE_URL="$API_BASE_URL"
+        env:
+          API_BASE_URL: ${{ inputs.api_base_url || 'http://10.215.73.68:8080' }}
       - uses: actions/upload-artifact@v4
         with:
           name: etontine-debug-apk

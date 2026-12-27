@@ -31,8 +31,10 @@ Console : <http://localhost:8080/admin>. Un nouvel appareil demande un code (aff
 
 Poussez ce dépôt sur GitHub. Le workflow `CI` teste l'API puis analyse, teste et compile
 l'application ; l'APK de débogage est dans les artefacts (`etontine-debug-apk`, conservé 90 jours).
-Cet APK vise `http://10.0.2.2:8080` : il ne fonctionne que sur un **émulateur** avec l'API lancée
-sur le même ordinateur. Pour un téléphone réel, changez `API_BASE_URL` (voir plus bas).
+Cet APK vise `http://10.215.73.68:8080`, l'adresse du PC de développement sur le réseau local :
+le téléphone doit être sur le même réseau et l'API lancée comme décrit plus bas (« Téléphone réel »).
+Cette adresse est attribuée par le routeur et peut changer. Pour en utiliser une autre, lancez le
+workflow à la main (onglet *Actions*, `CI`, *Run workflow*) et saisissez `api_base_url`.
 
 ### Option B : en local
 
