@@ -1,0 +1,50 @@
+name: etontine
+description: "E-Tontine Sénégal — l'épargne collective, en toute confiance."
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.3.1          # état + injection de dépendances
+  go_router: ^17.0.0                # navigation + liens profonds etontine://
+  dio: ^5.7.0                       # HTTP : intercepteurs (jeton), envoi multipart
+  flutter_secure_storage: ^10.3.1   # session et cache chiffrés (Keystore / Keychain)
+  crypto: ^3.0.6                    # vérification du tirage au sort sur l'appareil
+  url_launcher: ^6.3.0              # ouverture de la page de paiement
+  share_plus: ^13.1.0               # partage de l'invitation et de l'export CSV
+  image_picker: ^1.1.2              # pièces jointes d'un litige
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Bricolage
+      fonts:
+        - asset: assets/fonts/Bricolage-600.ttf
+          weight: 600
+        - asset: assets/fonts/Bricolage-700.ttf
+          weight: 700
+    - family: Figtree
+      fonts:
+        - asset: assets/fonts/Figtree-400.ttf
+          weight: 400
+        - asset: assets/fonts/Figtree-500.ttf
+          weight: 500
+        - asset: assets/fonts/Figtree-600.ttf
+          weight: 600
+        - asset: assets/fonts/Figtree-700.ttf
+          weight: 700
+  assets:
+    - assets/fonts/OFL-Bricolage.txt
+    - assets/fonts/OFL-Figtree.txt

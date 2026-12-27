@@ -1,0 +1,28 @@
+[package]
+name = "etontine-api"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+argon2 = { version = "0.6.0", features = ["getrandom"] }
+axum = { version = "0.8", features = ["multipart", "macros"] }
+chrono = { version = "0.4.46", features = ["serde"] }
+hex = "0.4.3"
+hmac = "0.13.0"
+jsonwebtoken = { version = "12.0.0", features = ["rust_crypto"] }
+rand = "0.10.5"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "postgres", "migrate", "macros", "uuid", "chrono", "json"] }
+thiserror = "2.0.24"
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "signal", "time", "net"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+utoipa = { version = "6.0.0", features = ["chrono", "uuid", "axum_extras"] }
+utoipa-axum = "0.3.0"
+uuid = { version = "1.30.0", features = ["v4", "serde"] }
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+tower = { version = "0.5.3", features = ["util"] }

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>E-Tontine · Administration</title>
+  <link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+  <main id="login">
+    <h1>E-Tontine <span>administration</span></h1>
+    <form id="login-form">
+      <label>Numéro de téléphone<input id="phone" autocomplete="username" inputmode="tel" required></label>
+      <label>Code secret<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" required></label>
+      <label id="otp-row" hidden>Code SMS (nouvel appareil)<input id="otp" inputmode="numeric" maxlength="6"></label>
+      <button type="submit">Se connecter</button>
+      <p id="login-message" role="alert"></p>
+    </form>
+  </main>
+  <div id="console" hidden>
+    <nav id="tabs" aria-label="Sections"></nav>
+    <section>
+      <header><h2 id="title"></h2><div id="tools"></div></header>
+      <p id="message" role="status"></p>
+      <div id="content"></div>
+    </section>
+  </div>
+  <script src="/assets/admin.js"></script>
+</body>
+</html>

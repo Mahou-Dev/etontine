@@ -1,0 +1,9 @@
+:root{color-scheme:light}
+body{margin:0;background:#F7F5EF;color:#252D2A;font:16px/1.5 system-ui,sans-serif}
+main{max-width:26rem;margin:0 auto;padding:2.5rem 1.25rem}
+h1{color:#123D32;font-size:1.6rem}
+.flag{display:inline-block;background:#D6A84B;color:#123D32;font-weight:700;font-size:.75rem;letter-spacing:.06em;padding:.3rem .6rem;border-radius:4px}
+.amount{font-size:2.2rem;font-weight:700;color:#123D32}
+.code{font-family:ui-monospace,monospace;word-break:break-all;background:#fff;padding:.75rem;border-radius:8px}
+button,.button{display:block;box-sizing:border-box;width:100%;min-height:48px;margin:.5rem 0;border:0;border-radius:12px;background:#123D32;color:#fff;font:600 1rem system-ui;cursor:pointer;text-align:center;text-decoration:none;line-height:48px}
+button.ghost{background:transparent;color:#123D32;border:1px solid #123D32}
