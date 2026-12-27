@@ -30,9 +30,9 @@ Console : <http://localhost:8080/admin>. Un nouvel appareil demande un code (aff
 ### Option A : laisser GitHub construire l'APK
 
 Poussez ce dépôt sur GitHub. Le workflow `CI` teste l'API puis analyse, teste et compile
-l'application ; l'APK de débogage est dans les artefacts (`etontine-debug-apk`).
-**Ce workflow n'a encore jamais tourné** : un premier échec de compilation est possible et se
-corrige à partir de ses journaux.
+l'application ; l'APK de débogage est dans les artefacts (`etontine-debug-apk`, conservé 90 jours).
+Cet APK vise `http://10.0.2.2:8080` : il ne fonctionne que sur un **émulateur** avec l'API lancée
+sur le même ordinateur. Pour un téléphone réel, changez `API_BASE_URL` (voir plus bas).
 
 ### Option B : en local
 

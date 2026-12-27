@@ -13,7 +13,17 @@
 | Sauvegarde puis restauration | comptages identiques, déclencheurs restaurés, base non vide refusée |
 | Charge locale, 2 000 requêtes, 20 en parallèle | 0 erreur ; 2 000 à 3 500 req/s ; p95 < 20 ms (très petit jeu de données) |
 
-### Mobile, sans SDK Flutter
+### GitHub Actions, 27/12/2026 (commit `2534457`)
+
+| Vérification | Résultat |
+|---|---|
+| Backend : `clippy -D warnings` et `cargo test` sur PostgreSQL 16 | réussis (38 tests) |
+| `prepare_platforms.sh` avec Flutter 3.44 | réussi |
+| `flutter analyze` | aucune erreur ; 12 remarques de style (niveau information) |
+| `flutter test` | 18 tests réussis |
+| `flutter build apk --debug` | réussi |
+
+### Mobile, contrôles préalables sans SDK Flutter
 
 | Vérification | Résultat | Limite |
 |---|---|---|
@@ -25,22 +35,22 @@
 
 ## Non vérifié
 
-- Compilation, `flutter analyze`, `flutter test` (fichiers présents dans `mobile/test`, jamais exécutés).
-- Rendu, ergonomie à 360 px, accessibilité, performances sur téléphone d'entrée de gamme.
+- L'application **en fonctionnement** : aucun essai sur téléphone ou émulateur.
+- Rendu, ergonomie (hors écran de bienvenue testé à 360 px), accessibilité, performances sur
+  téléphone d'entrée de gamme.
 - Liens profonds, partage, sélection de photo, ouverture du paiement, stockage sécurisé.
-- Script de préparation des plateformes sur un vrai projet (essayé sur des fichiers factices).
-- Workflow GitHub Actions, compilation iOS.
+- APK *release* signé, compilation iOS.
 - Tout prestataire réel.
 
 ## Écarts avec le cahier des charges
 
-- Pas d'APK.
+- APK de débogage seulement, pas de version signée.
 - Push : point de branchement seulement. SMS : architecture seulement.
 - Paiement : simulateur local, pas de bac à sable officiel ; SendFlash non intégré.
 - Preuves PDF : acceptées par l'API, non consultables depuis le mobile (envoi de photos uniquement).
 - Traduction : textes regroupés, mais pas de mécanisme multilingue.
 
-## Recette à faire au premier APK
+## Recette à faire sur le premier essai
 
 1. Inscription, connexion depuis un second appareil, récupération du code.
 2. Créer, publier, inviter (lien), approuver, démarrer ; vérifier le tirage.

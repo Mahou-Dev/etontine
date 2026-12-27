@@ -10,8 +10,8 @@ application Flutter (Android d'abord, compatible iOS) et console d'administratio
 | Élément | État |
 |---|---|
 | API, base de données, comptabilité, console d'administration | Écrites, exécutées et testées |
-| Application Flutter | Écrite, **jamais compilée ni exécutée** (SDK Flutter indisponible à la rédaction) |
-| APK | **Non produit** ; le workflow GitHub Actions doit le construire |
+| Application Flutter | Compilée et testée par GitHub Actions ; **jamais essayée sur un téléphone ou un émulateur** |
+| APK | APK de débogage produit par le workflow (configuré pour l'émulateur) |
 | Paiements | **Simulés** (simulateur local au format Wave). Aucun argent réel |
 | SMS et notifications push | **Non branchés** (code renvoyé en développement ; notifications dans l'application) |
 | Production | Volontairement impossible : `APP_ENV=production` refuse de démarrer |
